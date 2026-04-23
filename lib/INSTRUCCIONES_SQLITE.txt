@@ -1,0 +1,126 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 INSTRUCCIONES: SQLITE JDBC DRIVER                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+DESCRIPCIÓN:
+La aplicación CRUD de Productos usa SQLite como base de datos. Para que funcione,
+necesitas descargar el driver JDBC de SQLite.
+
+════════════════════════════════════════════════════════════════════════════════
+
+PASOS PARA CONFIGURAR:
+
+1. DESCARGAR EL ARCHIVO JAR
+   ─────────────────────────
+   
+   • Archivo: sqlite-jdbc-3.45.0.0.jar
+   • Fuente oficial: https://github.com/xerial/sqlite-jdbc/releases
+   • Descarga directa:
+     https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.45.0.0/sqlite-jdbc-3.45.0.0.jar
+
+2. UBICACIÓN DEL ARCHIVO
+   ──────────────────────
+   
+   Después de descargar, coloca el JAR en:
+   
+   proyecto-java/lib/sqlite-jdbc-3.45.0.0.jar
+   
+   La estructura debe quedar así:
+   proyecto-java/
+   ├── src/
+   │   ├── Main.java
+   │   ├── controller/
+   │   ├── model/
+   │   ├── repository/
+   │   ├── service/
+   │   ├── threads/
+   │   └── util/
+   │       └── DatabaseConnection.java
+   ├── lib/
+   │   └── sqlite-jdbc-3.45.0.0.jar  ← AQUÍ VA EL JAR
+   └── schema.sql
+
+3. COMPILAR CON EL JAR EN EL CLASSPATH
+   ─────────────────────────────────────
+   
+   Desde la carpeta "src/":
+   
+   javac -cp ".;../lib/*" *.java util/*.java model/*.java repository/*.java service/*.java controller/*.java threads/*.java
+
+   Explicación:
+   - -cp: especifica el classpath
+   - ".;../lib/*": incluye el directorio actual y TODOS los JARs en lib/
+   - Windows usa ";" como separador
+   - Linux/Mac usan ":"
+
+4. EJECUTAR LA APLICACIÓN
+   ──────────────────────
+   
+   Desde la carpeta "src/":
+   
+   java -cp ".;../lib/*" Main
+   
+   Esto abrirá el menú de CRUD de Productos.
+
+════════════════════════════════════════════════════════════════════════════════
+
+ALTERNATIVA: CREAR UN ARCHIVO .BAT (WINDOWS)
+──────────────────────────────────────────────
+
+Si prefieres automatizar, crea un archivo "compile_and_run.bat" en la carpeta
+"proyecto-java/":
+
+    @echo off
+    cd src
+    echo ╔═══════════════════════════════════╗
+    echo ║ COMPILANDO APLICACIÓN...          ║
+    echo ╚═══════════════════════════════════╝
+    javac -cp ".;../lib/*" *.java util/*.java model/*.java repository/*.java service/*.java controller/*.java threads/*.java
+    
+    echo.
+    echo ╔═══════════════════════════════════╗
+    echo ║ EJECUTANDO APLICACIÓN...          ║
+    echo ╚═══════════════════════════════════╝
+    java -cp ".;../lib/*" Main
+    
+    cd ..
+    pause
+
+Luego simplemente ejecuta: compile_and_run.bat
+
+════════════════════════════════════════════════════════════════════════════════
+
+VERIFICACIÓN:
+
+Para verificar que todo está configurado correctamente:
+
+1. El archivo debe estar en: lib/sqlite-jdbc-3.45.0.0.jar
+2. Al compilar, NO debe haber errores de "cannot find symbol: class JDBC"
+3. Al ejecutar, debe crear automáticamente: proyecto_java.db
+4. Verás el mensaje: "[BD] ✓ Conectado a SQLite: jdbc:sqlite:proyecto_java.db"
+
+════════════════════════════════════════════════════════════════════════════════
+
+SOLUCIÓN DE PROBLEMAS:
+
+PROBLEMA: "java.lang.ClassNotFoundException: org.sqlite.JDBC"
+SOLUCIÓN: El JAR no está en el classpath. Verifica que esté en lib/ 
+          y que uses -cp ".;../lib/*" al compilar y ejecutar.
+
+PROBLEMA: "No se pudo conectar a la base de datos"
+SOLUCIÓN: Verifica permisos de escritura en la carpeta src/
+          La BD se crea como "proyecto_java.db" en el directorio de ejecución.
+
+PROBLEMA: "error: cannot find symbol: class Connection"
+SOLUCIÓN: Necesitas compilar TODOS los archivos java, no solo algunos.
+
+════════════════════════════════════════════════════════════════════════════════
+
+INFORMACIÓN ADICIONAL:
+
+- SQLite es una BD embebida (no requiere servidor)
+- Los datos se guardan en "proyecto_java.db" (archivo local)
+- La tabla "productos" se crea automáticamente en la primera ejecución
+- No necesitas MySQL ni ningún servidor externo
+
+════════════════════════════════════════════════════════════════════════════════
